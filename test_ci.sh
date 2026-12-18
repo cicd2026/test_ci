@@ -1,2 +1,2 @@
 echo "test github ci push request"
-echo "test 6"
+echo "test 7"
