@@ -1,11 +1,27 @@
-name: Run Org CI
+# This workflow will triage pull requests and apply a label based on the
+# paths that are modified in the pull request.
+#
+# To use this workflow, you will need to set up a .github/labeler.yml
+# file with configuration.  For more information, see:
+# https://github.com/actions/labeler
+
+name: Labeler
 on:
-  pull_request: # 每次提 PR 时触发
+  pull_request:
+    branches: [master, main]
+    types: [opened, reopened, synchronize]
+  push:
+      branches: [feature/gating_release]
 
 jobs:
-  call-org-workflow:
-    uses: cicd2026/cicd/.github/workflows/org-standard.yml@main
+  label:
+
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: write
-      issues: write
+
+    steps:
+    - uses: actions/labeler@v4
+      with:
+        repo-token: "${{ secrets.GITHUB_TOKEN }}"
