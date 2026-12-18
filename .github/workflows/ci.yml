@@ -4,7 +4,7 @@ on:
 
 jobs:
   call-org-workflow:
-    uses: cicd2026/.github/.github/workflows/org-standard.yml@main
+    uses: cicd2026/cicd/.github/workflows/org-standard.yml@main
     permissions:
       contents: read
       pull-requests: write
