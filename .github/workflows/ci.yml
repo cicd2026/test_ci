@@ -1,0 +1,11 @@
+name: Run Org CI
+on:
+  pull_request: # 每次提 PR 时触发
+
+jobs:
+  call-org-workflow:
+    uses: cicd2026/.github/.github/workflows/org-standard.yml@main
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
