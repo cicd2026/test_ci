@@ -1,0 +1,41 @@
+name: Auto Create PR
+
+on:
+  push:
+    # 触发范围：只要向以下分支 push 代码，就会自动尝试创建 PR
+    branches:
+      - 'develop'
+      - 'feature/**'
+      - 'function/**'
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+    # 必须赋予创建 PR 的写入权限
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Auto Create Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_BRANCH: main # 目标分支（如果你的主分支叫 master，请改成 master）
+          HEAD_BRANCH: ${{ github.ref_name }} # 当前推送代码的源分支
+        run: |
+          # 1. 先检查这两个分支之间是否已经存在处于 Open 状态的 PR
+          EXISTING_PR=$(gh pr list --base "$BASE_BRANCH" --head "$HEAD_BRANCH" --state open --json number --jq '.[0].number')
+
+          if [ -n "$EXISTING_PR" ]; then
+            echo "已存在未合并的 PR (#$EXISTING_PR)，无需重复创建。"
+          else
+            echo "正在自动创建从 $HEAD_BRANCH 到 $BASE_BRANCH 的 PR..."
+            gh pr create \
+              --base "$BASE_BRANCH" \
+              --head "$HEAD_BRANCH" \
+              --title "Auto PR: Merge $HEAD_BRANCH into $BASE_BRANCH" \
+              --body "此 Pull Request 由 GitHub Actions 在代码推送后自动创建。"
+          fi
