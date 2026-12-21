@@ -22,7 +22,7 @@ jobs:
 
       - name: Auto Create Pull Request
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.PAT_TOKEN }}
           BASE_BRANCH: main # 目标分支（如果你的主分支叫 master，请改成 master）
           HEAD_BRANCH: ${{ github.ref_name }} # 当前推送代码的源分支
         run: |
